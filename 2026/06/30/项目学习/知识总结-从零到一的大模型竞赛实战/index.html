@@ -1,0 +1,1303 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="John Doe">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="从零到一的大模型竞赛实战 —— 知识总结 基于 CCL 2026 古诗词理解与推理评测任务（CCPA-EvalTask）的完整实战经验。适合初学者阅读。   一、平台篇：华为云 ModelArts vs Google Colab1.1 华为云 ModelArts是什么：华为提供的云端 AI 开发平台，提供 GPU 计算资源和 JupyterLab 开发环境。 核心概念：  Notebook：在线编">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CPL大模型竞赛学习">
+<meta property="og:url" content="http://example.com/2026/06/30/%E9%A1%B9%E7%9B%AE%E5%AD%A6%E4%B9%A0/%E7%9F%A5%E8%AF%86%E6%80%BB%E7%BB%93-%E4%BB%8E%E9%9B%B6%E5%88%B0%E4%B8%80%E7%9A%84%E5%A4%A7%E6%A8%A1%E5%9E%8B%E7%AB%9E%E8%B5%9B%E5%AE%9E%E6%88%98/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="从零到一的大模型竞赛实战 —— 知识总结 基于 CCL 2026 古诗词理解与推理评测任务（CCPA-EvalTask）的完整实战经验。适合初学者阅读。   一、平台篇：华为云 ModelArts vs Google Colab1.1 华为云 ModelArts是什么：华为提供的云端 AI 开发平台，提供 GPU 计算资源和 JupyterLab 开发环境。 核心概念：  Notebook：在线编">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-06-29T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-06-30T12:06:46.654Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="大模型">
+<meta property="article:tag" content="技术">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>CPL大模型竞赛学习 - Hexo</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>不蒸馒头争口气</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>Home</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>Archives</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Categories</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>Tags</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>About</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>Home</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-archive-fill"></i>
+                  <span>Archives</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Categories</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>Tags</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>About</span>
+                </div>
+              </a>
+            </div>
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>Search</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="Light"
+               data-label-dark="Dark">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">Dark</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="CPL大模型竞赛学习"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-06-30 00:00" pubdate>
+          June 30, 2026 am
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          6.6k words
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          56 mins
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">CPL大模型竞赛学习</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="从零到一的大模型竞赛实战-——-知识总结"><a href="#从零到一的大模型竞赛实战-——-知识总结" class="headerlink" title="从零到一的大模型竞赛实战 —— 知识总结"></a>从零到一的大模型竞赛实战 —— 知识总结</h1><blockquote>
+<p>基于 CCL 2026 古诗词理解与推理评测任务（CCPA-EvalTask）的完整实战经验。适合初学者阅读。</p>
+</blockquote>
+<hr>
+<h2 id="一、平台篇：华为云-ModelArts-vs-Google-Colab"><a href="#一、平台篇：华为云-ModelArts-vs-Google-Colab" class="headerlink" title="一、平台篇：华为云 ModelArts vs Google Colab"></a>一、平台篇：华为云 ModelArts vs Google Colab</h2><h3 id="1-1-华为云-ModelArts"><a href="#1-1-华为云-ModelArts" class="headerlink" title="1.1 华为云 ModelArts"></a>1.1 华为云 ModelArts</h3><p><strong>是什么</strong>：华为提供的云端 AI 开发平台，提供 GPU 计算资源和 JupyterLab 开发环境。</p>
+<p><strong>核心概念</strong>：</p>
+<ul>
+<li><strong>Notebook</strong>：在线编程环境，类似 Jupyter Notebook，在浏览器里写 Python</li>
+<li><strong>资源池</strong>：GPU 算力的来源。分两种：<ul>
+<li><strong>公共资源池</strong>：跟别人共享 GPU，便宜但可能要排队，GPU 规格不可自选</li>
+<li><strong>专属资源池</strong>：独享 GPU，贵但稳定，可自选规格</li>
+</ul>
+</li>
+<li><strong>OBS（对象存储服务）</strong>：华为云的文件存储系统。Notebook 里的数据通过 OBS 中转</li>
+<li><strong>镜像</strong>：预装了特定软件环境的模板。比如 <code>pytorch_2.1.0-cuda_12.1-py_3.10</code> 就是装了 PyTorch 2.1、CUDA 12.1、Python 3.10 的镜像</li>
+</ul>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>国内访问速度快</li>
+<li>GPU 规格高（V100 32GB、A100 40GB 等）</li>
+<li>和阿里天池等国内竞赛平台同属一个生态</li>
+</ul>
+<p><strong>缺点</strong>：</p>
+<ul>
+<li>公共资源池镜像老旧（很多区域只有 2019 年的环境）</li>
+<li>GPU 驱动版本过时（实测非洲&#x2F;曼谷公共池都是 NVIDIA 驱动 11.4）</li>
+<li>新镜像与老驱动不兼容（CUDA 12.1 vs 驱动 11.4）</li>
+<li>OBS 数据上传下载需要额外操作</li>
+</ul>
+<p><strong>适合场景</strong>：有代金券、需要跑大 GPU 时使用；国内比赛官方推荐平台。</p>
+<h3 id="1-2-Google-Colab"><a href="#1-2-Google-Colab" class="headerlink" title="1.2 Google Colab"></a>1.2 Google Colab</h3><p><strong>是什么</strong>：Google 提供的免费在线 Jupyter Notebook 环境，自带 GPU。</p>
+<p><strong>核心概念</strong>：</p>
+<ul>
+<li><strong>运行时</strong>：一个虚拟机实例。可以选 CPU &#x2F; T4 GPU &#x2F; A100 GPU</li>
+<li><strong>Cell</strong>：代码执行单元，按 Shift+Enter 运行</li>
+<li><strong>Runtime → Restart runtime</strong>：重启虚拟机，释放所有显存</li>
+<li><strong>Runtime → Change runtime type</strong>：切换 GPU 类型</li>
+<li><strong>会话断开</strong>：免费版闲置约 30-90 分钟会自动断开；关闭浏览器也可能断开</li>
+</ul>
+<p><strong>优点</strong>：</p>
+<ul>
+<li>完全免费</li>
+<li>环境新（Python 3.10+，PyTorch 2.x 原生支持）</li>
+<li>无需配置 CUDA、驱动等底层环境</li>
+<li>与 Google Drive 集成，文件可持久化</li>
+</ul>
+<p><strong>缺点</strong>：</p>
+<ul>
+<li>GPU 规格低（免费版只有 T4 16GB）</li>
+<li>有使用时长限制（每天几小时）</li>
+<li>闲置会断开，需要保持浏览器活跃</li>
+<li>国内访问可能较慢</li>
+</ul>
+<p><strong>适合场景</strong>：快速实验、小模型训练、学习入门、应急方案。</p>
+<h3 id="1-3-平台对比速查表"><a href="#1-3-平台对比速查表" class="headerlink" title="1.3 平台对比速查表"></a>1.3 平台对比速查表</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>华为云 ModelArts</th>
+<th>Google Colab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>费用</td>
+<td>按需付费（V100 ~6-30元&#x2F;h）</td>
+<td>免费</td>
+</tr>
+<tr>
+<td>GPU 规格</td>
+<td>V100 32GB &#x2F; A100 等</td>
+<td>T4 16GB</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>镜像可自选但驱动老</td>
+<td>PyTorch 2.x 原生</td>
+</tr>
+<tr>
+<td>稳定性</td>
+<td>不会自动断开</td>
+<td>闲置会断</td>
+</tr>
+<tr>
+<td>数据存取</td>
+<td>需要 OBS 中转</td>
+<td>直接上传&#x2F;挂载 Drive</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>正式训练、大 GPU 需求</td>
+<td>快速实验、7B 以下模型</td>
+</tr>
+<tr>
+<td>驱动版本</td>
+<td>公共池 11.4（过时）</td>
+<td>最新</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、环境篇：GPU-驱动、CUDA-与-PyTorch-的爱恨情仇"><a href="#二、环境篇：GPU-驱动、CUDA-与-PyTorch-的爱恨情仇" class="headerlink" title="二、环境篇：GPU 驱动、CUDA 与 PyTorch 的爱恨情仇"></a>二、环境篇：GPU 驱动、CUDA 与 PyTorch 的爱恨情仇</h2><h3 id="2-1-核心概念"><a href="#2-1-核心概念" class="headerlink" title="2.1 核心概念"></a>2.1 核心概念</h3><figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs">你的代码<br>  ↓<br>PyTorch（调用 CUDA 接口）<br>  ↓<br>CUDA Toolkit（并行计算平台）<br>  ↓<br>NVIDIA 驱动（操作系统与 GPU 之间的翻译官）<br>  ↓<br>GPU 硬件<br></code></pre></td></tr></table></figure>
+
+<p><strong>关键约束</strong>：</p>
+<ul>
+<li>NVIDIA 驱动版本决定最高支持的 CUDA 版本</li>
+<li>CUDA 版本决定最高支持的 PyTorch 版本</li>
+<li><strong>反过来不行</strong>：新 PyTorch 需要新 CUDA，新 CUDA 需要新驱动</li>
+</ul>
+<h3 id="2-2-本项目中踩过的坑"><a href="#2-2-本项目中踩过的坑" class="headerlink" title="2.2 本项目中踩过的坑"></a>2.2 本项目中踩过的坑</h3><p><strong>问题</strong>：华为云曼谷公共池驱动是 11.4（2020年的），镜像里却是 PyTorch 2.1 + CUDA 12.1（2023年的）。</p>
+<p><strong>后果</strong>：PyTorch 2.1 找不到兼容的 CUDA → GPU 不可用 → 模型只能在 CPU 上跑，慢 100 倍。</p>
+<p><strong>解决</strong>：手动降级 PyTorch 到 1.12.1+cu113（CUDA 11.3 版本），兼容驱动 11.4：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">pip install torch==1.12.1+cu113 --force-reinstall --no-deps \<br>  -f https://download.pytorch.org/whl/cu113/torch_stable.html<br></code></pre></td></tr></table></figure>
+
+<p><strong>教训</strong>：拿到一台新 GPU 服务器，第一件事永远是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">python -c <span class="hljs-string">&quot;import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))&quot;</span><br></code></pre></td></tr></table></figure>
+<p>必须看到 <code>True</code> + GPU 型号，没有任何 warning。</p>
+<h3 id="2-3-Conda-环境管理"><a href="#2-3-Conda-环境管理" class="headerlink" title="2.3 Conda 环境管理"></a>2.3 Conda 环境管理</h3><p>项目在不同阶段可能会切换不同 Python 环境：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 创建新环境</span><br>conda create -n myenv python=3.9 -y<br><br><span class="hljs-comment"># 激活环境</span><br>conda activate myenv<br><br><span class="hljs-comment"># 查看所有环境</span><br>conda <span class="hljs-built_in">env</span> list<br><br><span class="hljs-comment"># 删除环境</span><br>conda <span class="hljs-built_in">env</span> remove -n myenv<br></code></pre></td></tr></table></figure>
+
+<p><strong>为什么需要 Conda？</strong> 因为 Python 3.7 太老装不上新版包，Python 3.10 又把旧版 PyTorch 的依赖搞崩。用 conda 隔离不同项目&#x2F;阶段的环境互不干扰。</p>
+<h3 id="2-4-Pip-依赖地狱与解决方法"><a href="#2-4-Pip-依赖地狱与解决方法" class="headerlink" title="2.4 Pip 依赖地狱与解决方法"></a>2.4 Pip 依赖地狱与解决方法</h3><p><strong>问题</strong>：当你 <code>pip install transformers</code> 时，pip 会自动升级 torch、numpy 等依赖到最新版，导致整个环境崩溃。</p>
+<p><strong>解决方案</strong>：</p>
+<ol>
+<li><strong><code>--no-deps</code></strong>：只装目标包，不升级任何依赖</li>
+<li><strong><code>requirements.txt</code> + 版本锁定</strong>：所有包的版本精确到第三位</li>
+<li><strong>一次性全装</strong>：一条 <code>pip install</code> 把所有包和版本都写进去</li>
+<li><strong><code>constraints.txt</code></strong>：单独文件锁死核心包版本</li>
+</ol>
+<p>示例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs bash">pip install \<br>  torch==1.12.1+cu113 \<br>  transformers==4.30.0 \<br>  peft==0.3.0 \<br>  --no-deps \<br>  -f https://download.pytorch.org/whl/cu113/torch_stable.html<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="三、模型篇：1-8B-vs-7B-实战对比"><a href="#三、模型篇：1-8B-vs-7B-实战对比" class="headerlink" title="三、模型篇：1.8B vs 7B 实战对比"></a>三、模型篇：1.8B vs 7B 实战对比</h2><h3 id="3-1-什么是”B”？"><a href="#3-1-什么是”B”？" class="headerlink" title="3.1 什么是”B”？"></a>3.1 什么是”B”？</h3><p>B &#x3D; Billion（十亿）。1.8B &#x3D; 18 亿参数，7B &#x3D; 70 亿参数。<strong>参数越多，模型越”聪明”，但也越”重”。</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Qwen-1_8B-Chat</th>
+<th>Qwen2.5-7B-Instruct</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>参数量</td>
+<td>18 亿</td>
+<td>70 亿</td>
+</tr>
+<tr>
+<td>显存需求（FP16）</td>
+<td>~3.6 GB</td>
+<td>~14 GB</td>
+</tr>
+<tr>
+<td>显存需求（4-bit）</td>
+<td>~1 GB</td>
+<td>~6 GB</td>
+</tr>
+<tr>
+<td>字词解释</td>
+<td>大量编造”一说二说”</td>
+<td>简洁准确</td>
+</tr>
+<tr>
+<td>典故判断</td>
+<td>完全瞎蒙（8.8% 准确率）</td>
+<td>准确率高</td>
+</tr>
+<tr>
+<td>总分</td>
+<td>0.4037</td>
+<td>0.6213</td>
+</tr>
+<tr>
+<td>能在 T4 16GB 训练吗</td>
+<td>✅ 随便跑</td>
+<td>⚠️ 需要 QLoRA（4-bit）</td>
+</tr>
+</tbody></table>
+<h3 id="3-2-为什么-7B-更好？"><a href="#3-2-为什么-7B-更好？" class="headerlink" title="3.2 为什么 7B 更好？"></a>3.2 为什么 7B 更好？</h3><ol>
+<li><strong>预训练语料更多</strong>：7B 模型见过的古诗词远超 1.8B，领域知识储备好</li>
+<li><strong>文本生成质量更高</strong>：7B 不会”车轱辘话来回说”，输出更简洁精准</li>
+<li><strong>幻觉更少</strong>：1.8B 编造”一作二说三说”，7B 基本不会</li>
+</ol>
+<h3 id="3-3-为什么还是用了-1-8B？"><a href="#3-3-为什么还是用了-1-8B？" class="headerlink" title="3.3 为什么还是用了 1.8B？"></a>3.3 为什么还是用了 1.8B？</h3><p>因为华为云驱动过老，PyTorch 只能降级到 1.12，版本太旧的 Transformers 不认 Qwen2.5，只能用老的 Qwen-1_8B-Chat。</p>
+<p><strong>这就是真实工程：技术选型不是”哪个最好”，而是”哪个能在当前环境跑起来”。</strong></p>
+<hr>
+<h2 id="四、微调篇：LoRA-与-QLoRA"><a href="#四、微调篇：LoRA-与-QLoRA" class="headerlink" title="四、微调篇：LoRA 与 QLoRA"></a>四、微调篇：LoRA 与 QLoRA</h2><h3 id="4-1-为什么需要微调？"><a href="#4-1-为什么需要微调？" class="headerlink" title="4.1 为什么需要微调？"></a>4.1 为什么需要微调？</h3><p>预训练模型（如 Qwen）是”通才”——什么都会一点但都不精。微调就是在”通才”基础上灌输领域知识，变成”古诗词专家”。</p>
+<p><strong>不用微调可以吗？</strong> 本项目试过零样本推理（直接用 7B 裸模型），Task 2 典故识别 125 条全部判为”无典故”——模型本质不懂古诗里的哪些词是典故。所以微调是必要的。</p>
+<h3 id="4-2-全参数微调-vs-LoRA"><a href="#4-2-全参数微调-vs-LoRA" class="headerlink" title="4.2 全参数微调 vs LoRA"></a>4.2 全参数微调 vs LoRA</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>全参数微调</th>
+<th>LoRA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>训练参数量</td>
+<td>77.9 亿（100%）</td>
+<td>7150 万（0.92%）</td>
+</tr>
+<tr>
+<td>显存需求</td>
+<td>~60 GB（7B）</td>
+<td>~18 GB（7B）</td>
+</tr>
+<tr>
+<td>训练时间</td>
+<td>数小时到数天</td>
+<td>30 分钟 - 2 小时</td>
+</tr>
+<tr>
+<td>过拟合风险</td>
+<td>高（尤其数据少时）</td>
+<td>低</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>大规模数据</td>
+<td>1722 条小样本</td>
+</tr>
+</tbody></table>
+<p><strong>LoRA 原理</strong>（尽量简单）：不直接修改原模型权重 W，而是加一个”插件” ΔW &#x3D; B × A。A 和 B 都是小矩阵（低秩），训练只改 A 和 B，原模型冻结不动。所以参数少、训练快。</p>
+<h3 id="4-3-QLoRA：在低端-GPU-上跑大模型"><a href="#4-3-QLoRA：在低端-GPU-上跑大模型" class="headerlink" title="4.3 QLoRA：在低端 GPU 上跑大模型"></a>4.3 QLoRA：在低端 GPU 上跑大模型</h3><p>QLoRA &#x3D; 量化（Quantization）+ LoRA。把模型权重从 16 位浮点数压缩到 4 位整数，显存直接砍到 1&#x2F;4。代价是训练稍慢、精度略降。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># QLoRA 的关键配置</span><br>bnb_config = BitsAndBytesConfig(<br>    load_in_4bit=<span class="hljs-literal">True</span>,                    <span class="hljs-comment"># 4-bit 量化</span><br>    bnb_4bit_compute_dtype=torch.float16, <span class="hljs-comment"># 计算时恢复FP16</span><br>    bnb_4bit_use_double_quant=<span class="hljs-literal">True</span>,       <span class="hljs-comment"># 双重量化再省一点</span><br>    bnb_4bit_quant_type=<span class="hljs-string">&quot;nf4&quot;</span>             <span class="hljs-comment"># NormalFloat4 格式</span><br>)<br></code></pre></td></tr></table></figure>
+
+<h3 id="4-4-训练参数速查"><a href="#4-4-训练参数速查" class="headerlink" title="4.4 训练参数速查"></a>4.4 训练参数速查</h3><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>本项目取值</th>
+<th>如何调</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>num_train_epochs</code></td>
+<td>训练轮数</td>
+<td>2-5</td>
+<td>数据多→1-2轮，数据少→3-5轮</td>
+</tr>
+<tr>
+<td><code>learning_rate</code></td>
+<td>学习率</td>
+<td>2e-4</td>
+<td>LoRA 典型值，全参数微调用 1e-5</td>
+</tr>
+<tr>
+<td><code>per_device_train_batch_size</code></td>
+<td>每GPU批次大小</td>
+<td>1</td>
+<td>显存不够就设1</td>
+</tr>
+<tr>
+<td><code>gradient_accumulation_steps</code></td>
+<td>梯度累积</td>
+<td>4</td>
+<td>等效 batch &#x3D; 1×4 &#x3D; 4</td>
+</tr>
+<tr>
+<td><code>max_length</code></td>
+<td>最大 token 数</td>
+<td>768</td>
+<td>超过则截断，太大会 OOM</td>
+</tr>
+<tr>
+<td><code>fp16</code></td>
+<td>混合精度</td>
+<td>True</td>
+<td>省显存，几乎必开</td>
+</tr>
+<tr>
+<td><code>r</code> (LoRA rank)</td>
+<td>低秩维度</td>
+<td>32</td>
+<td>16-64，越大容量越大</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="五、数据篇：JSON-格式与预处理"><a href="#五、数据篇：JSON-格式与预处理" class="headerlink" title="五、数据篇：JSON 格式与预处理"></a>五、数据篇：JSON 格式与预处理</h2><h3 id="5-1-本项目的数据流"><a href="#5-1-本项目的数据流" class="headerlink" title="5.1 本项目的数据流"></a>5.1 本项目的数据流</h3><figure class="highlight mipsasm"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mipsasm">原始 <span class="hljs-keyword">JSON（4个任务，格式各异）</span><br><span class="hljs-keyword"></span>        ↓<br>   格式化为统一格式：<br>   &#123;<span class="hljs-string">&quot;instruction&quot;</span>: Prompt文本, <span class="hljs-string">&quot;output&quot;</span>: 标准答案&#125;<br>        ↓<br>   合并为 all_train_data.<span class="hljs-keyword">json（1722条）</span><br><span class="hljs-keyword"></span>        ↓<br>   送入模型训练<br></code></pre></td></tr></table></figure>
+
+<h3 id="5-2-必知的-JSON-操作"><a href="#5-2-必知的-JSON-操作" class="headerlink" title="5.2 必知的 JSON 操作"></a>5.2 必知的 JSON 操作</h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> json<br><br><span class="hljs-comment"># 读</span><br><span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;data.json&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> f:<br>    data = json.load(f)<br><br><span class="hljs-comment"># 写（中文不乱码）</span><br><span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;output.json&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> f:<br>    json.dump(data, f, ensure_ascii=<span class="hljs-literal">False</span>, indent=<span class="hljs-number">2</span>)<br></code></pre></td></tr></table></figure>
+
+<h3 id="5-3-提交格式的坑"><a href="#5-3-提交格式的坑" class="headerlink" title="5.3 提交格式的坑"></a>5.3 提交格式的坑</h3><p>本项目在天池平台提交时反复失败，最终发现的几个关键点：</p>
+<ol>
+<li><strong>文件名必须是 <code>result.json</code></strong>（不是 <code>final_submission.json</code>）</li>
+<li><strong>编码必须是 UTF-8 无 BOM</strong></li>
+<li><strong>换行符必须是 CRLF（<code>\r\n</code>）</strong>，不是 LF（<code>\n</code>）</li>
+<li><strong>Task 3 的 answer 数组长度必须与题目中下划线占位符数量完全一致</strong></li>
+<li><strong>Task 1 的 <code>ans_qa_words</code> 的 key 必须和测试数据 <code>qa_words</code> 完全匹配</strong></li>
+</ol>
+<p>教训：<strong>机器评测不讲情面，格式差一个字符就报错。</strong></p>
+<hr>
+<h2 id="六、竞赛流程篇：一条完整的流水线"><a href="#六、竞赛流程篇：一条完整的流水线" class="headerlink" title="六、竞赛流程篇：一条完整的流水线"></a>六、竞赛流程篇：一条完整的流水线</h2><h3 id="6-1-标准流程图"><a href="#6-1-标准流程图" class="headerlink" title="6.1 标准流程图"></a>6.1 标准流程图</h3><figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">赛题分析 → 环境搭建 → 数据预处理 → 模型微调 → 批量推理 → 格式校验 → 提交评测 → 迭代优化<br></code></pre></td></tr></table></figure>
+
+<h3 id="6-2-各阶段时间投入（本项目实际）"><a href="#6-2-各阶段时间投入（本项目实际）" class="headerlink" title="6.2 各阶段时间投入（本项目实际）"></a>6.2 各阶段时间投入（本项目实际）</h3><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>预期时间</th>
+<th>实际时间</th>
+<th>教训</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>赛题分析</td>
+<td>2h</td>
+<td>2h</td>
+<td>-</td>
+</tr>
+<tr>
+<td>环境搭建</td>
+<td>2h</td>
+<td><strong>2天</strong></td>
+<td>公共池驱动过老是最大坑</td>
+</tr>
+<tr>
+<td>数据预处理</td>
+<td>2h</td>
+<td>2h</td>
+<td>-</td>
+</tr>
+<tr>
+<td>模型训练</td>
+<td>2h</td>
+<td>4h</td>
+<td>包含大量调试</td>
+</tr>
+<tr>
+<td>批量推理</td>
+<td>2h</td>
+<td>3h</td>
+<td>-</td>
+</tr>
+<tr>
+<td>格式校验</td>
+<td>1h</td>
+<td><strong>6h</strong></td>
+<td>CRLF&#x2F;编码&#x2F;BOM 反复踩坑</td>
+</tr>
+<tr>
+<td>迭代优化</td>
+<td>-</td>
+<td>2天</td>
+<td>双平台策略</td>
+</tr>
+</tbody></table>
+<h3 id="6-3-关键教训"><a href="#6-3-关键教训" class="headerlink" title="6.3 关键教训"></a>6.3 关键教训</h3><ol>
+<li><strong>第一天就提交一个 baseline</strong>：哪怕分数低，先把格式跑通。不要等到”完美”才提交</li>
+<li><strong>环境问题占大头</strong>：新手最大的敌人不是算法，是 GPU 驱动不兼容</li>
+<li><strong>有 0.62 就别再赌 0.70</strong>：时间有限时，稳定 &gt; 冒进</li>
+<li><strong>截图留证</strong>：训练 loss 曲线、平台运行截图 &#x3D; 实验报告加分项</li>
+</ol>
+<hr>
+<h2 id="七、代码工具箱"><a href="#七、代码工具箱" class="headerlink" title="七、代码工具箱"></a>七、代码工具箱</h2><h3 id="7-1-必备检查命令"><a href="#7-1-必备检查命令" class="headerlink" title="7.1 必备检查命令"></a>7.1 必备检查命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># GPU 检测</span><br>python -c <span class="hljs-string">&quot;import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))&quot;</span><br><br><span class="hljs-comment"># Python 版本</span><br>python --version<br><br><span class="hljs-comment"># 查看已装包</span><br>pip list | grep -E <span class="hljs-string">&quot;torch|transformers|peft&quot;</span><br><br><span class="hljs-comment"># 查看 conda 环境</span><br>conda <span class="hljs-built_in">env</span> list<br></code></pre></td></tr></table></figure>
+
+<h3 id="7-2-常用-pip-命令"><a href="#7-2-常用-pip-命令" class="headerlink" title="7.2 常用 pip 命令"></a>7.2 常用 pip 命令</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 安装</span><br>pip install 包名==版本号<br><br><span class="hljs-comment"># 指定源加速</span><br>pip install 包名 -i https://pypi.tuna.tsinghua.edu.cn/simple<br><br><span class="hljs-comment"># 只装包不升级依赖</span><br>pip install 包名 --no-deps<br><br><span class="hljs-comment"># 强制重装</span><br>pip install 包名 --force-reinstall --no-deps<br><br><span class="hljs-comment"># 完整项目安装</span><br>pip install -r requirements.txt<br></code></pre></td></tr></table></figure>
+
+<h3 id="7-3-文件编码与换行符"><a href="#7-3-文件编码与换行符" class="headerlink" title="7.3 文件编码与换行符"></a>7.3 文件编码与换行符</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 查看文件换行符类型</span><br>file result.json<br><span class="hljs-comment"># 输出含 &quot;CRLF&quot; 或 &quot;with CR line terminators&quot; 才对</span><br><br><span class="hljs-comment"># 查看 BOM 头</span><br>hexdump -C result.json | <span class="hljs-built_in">head</span> -1<br><span class="hljs-comment"># 前三个字节是 ef bb bf 就有 BOM（需要去掉）</span><br></code></pre></td></tr></table></figure>
+
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-comment"># Python 中转换换行符</span><br><span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;result.json&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> f:<br>    content = f.read()<br>content = content.replace(<span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-string">&quot;\r\n&quot;</span>)<br><span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;result.json&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>, newline=<span class="hljs-string">&quot;&quot;</span>) <span class="hljs-keyword">as</span> f:<br>    f.write(content)<br></code></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="八、模型对比速查表"><a href="#八、模型对比速查表" class="headerlink" title="八、模型对比速查表"></a>八、模型对比速查表</h2><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>参数量</th>
+<th>显存(FP16)</th>
+<th>显存(4-bit)</th>
+<th>古诗词能力</th>
+<th>推荐场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Qwen-1_8B-Chat</td>
+<td>1.8B</td>
+<td>3.6 GB</td>
+<td>1 GB</td>
+<td>一般，幻觉多</td>
+<td>快速实验、低配GPU</td>
+</tr>
+<tr>
+<td>Qwen2.5-7B-Instruct</td>
+<td>7B</td>
+<td>14 GB</td>
+<td>6 GB</td>
+<td>好，输出简洁</td>
+<td><strong>本次竞赛首选</strong></td>
+</tr>
+<tr>
+<td>Qwen2.5-14B-Instruct</td>
+<td>14B</td>
+<td>28 GB</td>
+<td>10 GB</td>
+<td>很好</td>
+<td>大显存 GPU（A100）</td>
+</tr>
+</tbody></table>
+<p><strong>选模型的原则</strong>：在 GPU 显存允许的前提下，越大越好。</p>
+<hr>
+<h2 id="九、术语速查"><a href="#九、术语速查" class="headerlink" title="九、术语速查"></a>九、术语速查</h2><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>LoRA</strong></td>
+<td>Low-Rank Adaptation，低秩适配——只训练”插件”不修改原模型</td>
+</tr>
+<tr>
+<td><strong>QLoRA</strong></td>
+<td>Quantized LoRA，量化版 LoRA——4-bit 压缩让大模型跑在小 GPU 上</td>
+</tr>
+<tr>
+<td><strong>PEFT</strong></td>
+<td>Parameter-Efficient Fine-Tuning，参数高效微调的总称</td>
+</tr>
+<tr>
+<td><strong>BLEU</strong></td>
+<td>评估生成文本与参考答案 n-gram 重叠度的指标</td>
+</tr>
+<tr>
+<td><strong>BERTScore</strong></td>
+<td>用 BERT 的语义嵌入计算生成文本与参考答案相似度的指标</td>
+</tr>
+<tr>
+<td><strong>CUDA</strong></td>
+<td>NVIDIA 的并行计算平台，PyTorch 调用 GPU 的底层依赖</td>
+</tr>
+<tr>
+<td><strong>OOM</strong></td>
+<td>Out of Memory，显存不足——最常见的 GPU 报错</td>
+</tr>
+<tr>
+<td><strong>OBS</strong></td>
+<td>华为云对象存储，ModelArts 读写文件的中间层</td>
+</tr>
+<tr>
+<td><strong>BOM</strong></td>
+<td>Byte Order Mark，文件头三个字节标记——JSON 必须无 BOM</td>
+</tr>
+<tr>
+<td><strong>CRLF &#x2F; LF</strong></td>
+<td>换行符：Windows 用 <code>\r\n</code>，Linux&#x2F;Mac 用 <code>\n</code></td>
+</tr>
+<tr>
+<td><strong>Epoch</strong></td>
+<td>训练轮数，数据被完整过一遍 &#x3D; 1 epoch</td>
+</tr>
+<tr>
+<td><strong>Batch Size</strong></td>
+<td>每次送入模型训练的样本数，越大越快但越吃显存</td>
+</tr>
+<tr>
+<td><strong>FP16</strong></td>
+<td>16 位浮点数，半精度——省显存，几乎不损失质量</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="十、本次竞赛最终成绩"><a href="#十、本次竞赛最终成绩" class="headerlink" title="十、本次竞赛最终成绩"></a>十、本次竞赛最终成绩</h2><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>模型</th>
+<th>平台</th>
+<th>总分</th>
+<th>排名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一轮</td>
+<td>Qwen-1_8B-Chat + LoRA</td>
+<td>华为云 ModelArts</td>
+<td>0.4037</td>
+<td>103</td>
+</tr>
+<tr>
+<td>第二轮</td>
+<td>Qwen2.5-7B-Instruct + QLoRA</td>
+<td>Google Colab</td>
+<td><strong>0.6213</strong></td>
+<td><strong>79</strong></td>
+</tr>
+</tbody></table>
+<p>提升 +53.9%，排名上升 24 位。最大单项提升：典故识别 flag 准确率从 8.8% → 100%。</p>
+<hr>
+<blockquote>
+<p>本文档由 CCL 2026 古诗词理解和推理评测实战经验总结而成，涵盖从零基础到提交参赛的完整知识链路。</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E9%A1%B9%E7%9B%AE%E5%AD%A6%E4%B9%A0/" class="category-chain-item">项目学习</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="print-no-link">#大模型</a>
+      
+        <a href="/tags/%E6%8A%80%E6%9C%AF/" class="print-no-link">#技术</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>CPL大模型竞赛学习</div>
+      <div>http://example.com/2026/06/30/项目学习/知识总结-从零到一的大模型竞赛实战/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>Author</div>
+          <div>John Doe</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>Posted on</div>
+          <div>June 30, 2026</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>Licensed under</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - Attribution">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/06/09/%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A/%E5%AE%9E%E9%AA%8C5-%E5%8F%AF%E6%8E%A7PWM%E4%BF%A1%E5%8F%B7%E7%94%9F%E6%88%902-%E6%AD%A5%E8%BF%9B1-%E5%8F%8A%E6%95%B0%E7%A0%81%E7%AE%A1%E6%89%AB%E6%8F%8F%E6%98%BE%E7%A4%BA%E7%94%B5%E8%B7%AF/" title="实验5 可控PWM信号生成2（步进1%）及数码管扫描显示电路">
+                        <span class="hidden-mobile">实验5 可控PWM信号生成2（步进1%）及数码管扫描显示电路</span>
+                        <span class="visible-mobile">Next</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>Table of Contents</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
+  </noscript>
+</body>
+</html>

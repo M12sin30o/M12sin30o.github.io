@@ -1,0 +1,202 @@
+LIBRARY IEEE;
+USE IEEE.STD_LOGIC_1164.ALL;
+USE IEEE.NUMERIC_STD.ALL;
+
+ENTITY d101_05_mzx_pwm01 IS
+    PORT (
+        clk_in     : IN  STD_LOGIC; -- 仿真100us，上板1us
+        button_in  : IN  STD_LOGIC; -- 复位
+        key2       : IN  STD_LOGIC; -- 短按/长按
+        pwm_out    : OUT STD_LOGIC;
+        seg        : OUT STD_LOGIC_VECTOR(6 DOWNTO 0);
+        cat        : OUT STD_LOGIC_VECTOR(7 DOWNTO 0)
+    );
+END d101_05_mzx_pwm01;
+
+ARCHITECTURE Behavioral OF d101_05_mzx_pwm01 IS
+
+    --------------------------------------------------------------------
+    -- 模式选择（1=仿真，0=上板）
+    --------------------------------------------------------------------
+    CONSTANT SIM_MODE : INTEGER := 1;
+
+    --------------------------------------------------------------------
+    -- 参数自动切换
+    --------------------------------------------------------------------
+    CONSTANT PWM_PERIOD : INTEGER := 
+        (100   WHEN SIM_MODE = 1 ELSE 10000);
+
+    CONSTANT LONG_PRESS_TICKS : INTEGER := 
+        (5000  WHEN SIM_MODE = 1 ELSE 500000);
+
+    CONSTANT REPEAT_TICKS : INTEGER := 
+        (1000  WHEN SIM_MODE = 1 ELSE 100000);
+
+    --------------------------------------------------------------------
+    -- 学号显示
+    --------------------------------------------------------------------
+    CONSTANT ID7 : INTEGER := 1;
+    CONSTANT ID6 : INTEGER := 0;
+    CONSTANT ID5 : INTEGER := 1;
+    CONSTANT ID4 : INTEGER := 0;
+    CONSTANT ID3 : INTEGER := 5;
+
+    --------------------------------------------------------------------
+    -- PWM
+    --------------------------------------------------------------------
+    SIGNAL pwm_cnt : INTEGER RANGE 0 TO PWM_PERIOD - 1 := 0;
+    SIGNAL duty    : INTEGER RANGE 0 TO 100 := 1;
+
+    --------------------------------------------------------------------
+    -- 按键
+    --------------------------------------------------------------------
+    SIGNAL hold_cnt   : INTEGER RANGE 0 TO LONG_PRESS_TICKS := 0;
+    SIGNAL repeat_cnt : INTEGER RANGE 0 TO REPEAT_TICKS := 0;
+
+    --------------------------------------------------------------------
+    -- 数码管
+    --------------------------------------------------------------------
+    SIGNAL seg2, seg1, seg0 : INTEGER RANGE 0 TO 9 := 0;
+    SIGNAL q_temp : INTEGER RANGE 0 TO 9 := 0;
+
+    SIGNAL scan_cnt : INTEGER RANGE 0 TO 7 := 0;
+    SIGNAL scan_div_cnt : INTEGER RANGE 0 TO 29 := 0;
+
+    --------------------------------------------------------------------
+    -- 段码函数
+    --------------------------------------------------------------------
+    FUNCTION seg_code(num : INTEGER) RETURN STD_LOGIC_VECTOR IS
+    BEGIN
+        CASE num IS
+            WHEN 0 => RETURN "1111110";
+            WHEN 1 => RETURN "0110000";
+            WHEN 2 => RETURN "1101101";
+            WHEN 3 => RETURN "1111001";
+            WHEN 4 => RETURN "0110011";
+            WHEN 5 => RETURN "1011011";
+            WHEN 6 => RETURN "1011111";
+            WHEN 7 => RETURN "1110000";
+            WHEN 8 => RETURN "1111111";
+            WHEN 9 => RETURN "1111011";
+            WHEN OTHERS => RETURN "0000000";
+        END CASE;
+    END FUNCTION;
+
+    PROCEDURE inc_duty(SIGNAL d : INOUT INTEGER) IS
+    BEGIN
+        IF d >= 100 THEN
+            d <= 1;
+        ELSE
+            d <= d + 1;
+        END IF;
+    END PROCEDURE;
+
+BEGIN
+
+    --------------------------------------------------------------------
+    -- 按键控制
+    --------------------------------------------------------------------
+    PROCESS(clk_in)
+    BEGIN
+        IF rising_edge(clk_in) THEN
+            IF button_in = '1' THEN
+                duty <= 1;
+                hold_cnt <= 0;
+                repeat_cnt <= 0;
+            ELSE
+                IF key2 = '1' THEN
+                    IF hold_cnt < LONG_PRESS_TICKS THEN
+                        hold_cnt <= hold_cnt + 1;
+                    END IF;
+
+                    IF hold_cnt >= LONG_PRESS_TICKS THEN
+                        IF repeat_cnt = REPEAT_TICKS - 1 THEN
+                            inc_duty(duty);
+                            repeat_cnt <= 0;
+                        ELSE
+                            repeat_cnt <= repeat_cnt + 1;
+                        END IF;
+                    END IF;
+                ELSE
+                    IF hold_cnt > 0 AND hold_cnt < LONG_PRESS_TICKS THEN
+                        inc_duty(duty);
+                    END IF;
+                    hold_cnt <= 0;
+                    repeat_cnt <= 0;
+                END IF;
+            END IF;
+        END IF;
+    END PROCESS;
+
+    --------------------------------------------------------------------
+    -- PWM
+    --------------------------------------------------------------------
+    PROCESS(clk_in)
+    BEGIN
+        IF rising_edge(clk_in) THEN
+            IF pwm_cnt = PWM_PERIOD - 1 THEN
+                pwm_cnt <= 0;
+            ELSE
+                pwm_cnt <= pwm_cnt + 1;
+            END IF;
+
+            IF pwm_cnt < duty * PWM_PERIOD / 100 THEN
+                pwm_out <= '1';
+            ELSE
+                pwm_out <= '0';
+            END IF;
+        END IF;
+    END PROCESS;
+
+    --------------------------------------------------------------------
+    -- 数码管数据
+    --------------------------------------------------------------------
+    PROCESS(clk_in)
+    BEGIN
+        IF rising_edge(clk_in) THEN
+            seg2 <= duty / 100;
+            seg1 <= (duty / 10) MOD 10;
+            seg0 <= duty MOD 10;
+        END IF;
+    END PROCESS;
+
+    --------------------------------------------------------------------
+    -- 扫描
+    --------------------------------------------------------------------
+    PROCESS(clk_in)
+    BEGIN
+        IF rising_edge(clk_in) THEN
+            IF scan_div_cnt = 29 THEN
+                scan_div_cnt <= 0;
+                IF scan_cnt = 7 THEN
+                    scan_cnt <= 0;
+                ELSE
+                    scan_cnt <= scan_cnt + 1;
+                END IF;
+            ELSE
+                scan_div_cnt <= scan_div_cnt + 1;
+            END IF;
+        END IF;
+    END PROCESS;
+
+    --------------------------------------------------------------------
+    -- 位选 + 内容
+    --------------------------------------------------------------------
+    PROCESS(scan_cnt, seg2, seg1, seg0)
+    BEGIN
+        CASE scan_cnt IS
+            WHEN 0 => cat <= "11111110"; q_temp <= seg0;
+            WHEN 1 => cat <= "11111101"; q_temp <= seg1;
+            WHEN 2 => cat <= "11111011"; q_temp <= seg2;
+            WHEN 3 => cat <= "11110111"; q_temp <= ID3;
+            WHEN 4 => cat <= "11101111"; q_temp <= ID4;
+            WHEN 5 => cat <= "11011111"; q_temp <= ID5;
+            WHEN 6 => cat <= "10111111"; q_temp <= ID6;
+            WHEN 7 => cat <= "01111111"; q_temp <= ID7;
+            WHEN OTHERS => cat <= "11111111"; q_temp <= 0;
+        END CASE;
+    END PROCESS;
+
+    seg <= seg_code(q_temp);
+
+END Behavioral;
